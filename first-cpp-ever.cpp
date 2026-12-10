@@ -1,10 +1,13 @@
 #include <stdio.h>
 #include <vector> //might be  like array
 
+enum class State {Idle, Attack, Dead};
+
 class Unit{
     private:
         float hp;
         float atk;
+        State state;
     public:
         Unit(float startHP,float startAttack){
             hp = startHP;
