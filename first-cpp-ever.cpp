@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <vector> //might be  like array
+#include <assert> //for assertion
 
 enum class State {Idle, Attack, Dead};
 
@@ -7,13 +8,16 @@ class Unit{
     private:
         float hp;
         float atk;
-        State state;
+        State state = State::Idle;
     public:
         Unit(float startHP,float startAttack){
             hp = startHP;
             atk = startAttack;
         }
     void attack(Unit& target) {
+        if (state == State::Dead) {
+            return;
+        }
         target.takeDamage(atk);
     }
     
@@ -27,11 +31,14 @@ class Unit{
     void takeDamage(float amount) {
         hp -= amount;
         
-        if (hp < 0) {
+        if (hp <= 0) {
             hp = 0;
+            state = State::Dead;
         }
         printf("HP %.1f\n",hp);
     }
+    
+    float getHp() { return hp; }
     
 };
 
